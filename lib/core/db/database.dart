@@ -12,13 +12,9 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '../storage/app_data_directory.dart';
 import 'migrations/migrations.dart';
 
-/// The open database. Installed by bootstrap; reading it without that override
-/// is a programming error.
-final databaseProvider = Provider<AppDatabase>(
-  (ref) => throw StateError(
-    'databaseProvider was read before bootstrap installed it',
-  ),
-);
+/// The open database, or `null` on Web where `sqflite` is unavailable and
+/// repositories fall back to browser `SharedPreferences` storage.
+final databaseProvider = Provider<AppDatabase?>((ref) => null);
 
 /// The local SQLite database.
 ///

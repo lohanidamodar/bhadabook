@@ -36,21 +36,31 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  // Either side of the 600 breakpoint in core/util/responsive.dart.
+  // Across the 600 and 1024 breakpoints in core/util/responsive.dart.
   const phone = Size(390, 844);
+  const tablet = Size(800, 1024);
   const desktop = Size(1440, 900);
 
   testWidgets('a phone gets the bottom bar, not the rail', (tester) async {
     await pumpAt(tester, phone);
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
+    expect(find.byType(NavigationDrawer), findsNothing);
   });
 
-  testWidgets('a desktop window gets the rail, not the bottom bar', (
+  testWidgets('a tablet gets the navigation rail', (tester) async {
+    await pumpAt(tester, tablet);
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(NavigationDrawer), findsNothing);
+  });
+
+  testWidgets('a desktop window gets the persistent drawer, not the bottom bar', (
     tester,
   ) async {
     await pumpAt(tester, desktop);
-    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationDrawer), findsOneWidget);
+    expect(find.byType(NavigationRail), findsNothing);
     expect(find.byType(NavigationBar), findsNothing);
   });
 

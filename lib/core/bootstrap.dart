@@ -1,5 +1,6 @@
 import 'dart:developer' as developer;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -54,7 +55,7 @@ class BootstrapResult {
   /// Read before the first frame, so the app paints in the user's accent and
   /// theme immediately rather than flashing the defaults and correcting itself.
   final AppSettings settings;
-  final AppDatabase database;
+  final AppDatabase? database;
 
   final List<BootstrapFailure> failures;
 }
@@ -73,7 +74,7 @@ Future<BootstrapResult> runBootstrap() async {
   await ErrorLogger.instance.attachStorage(preferences);
 
   final settings = readSettings(preferences);
-  final database = await AppDatabase.open();
+  final database = kIsWeb ? null : await AppDatabase.open();
 
   final failures = <BootstrapFailure>[];
   for (final step in optionalSteps) {

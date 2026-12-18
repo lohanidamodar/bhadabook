@@ -37,11 +37,278 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionClose => 'Close';
 
   @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionAdd => 'Add';
+
+  @override
   String get comingSoon => 'Nothing here yet';
 
   @override
   String get comingSoonBody =>
       'This screen is a placeholder. Replace it with the real thing.';
+
+  @override
+  String get ledgerSummaryTitle => 'Monthly Collection';
+
+  @override
+  String get ledgerExpected => 'Expected';
+
+  @override
+  String get ledgerCollected => 'Collected';
+
+  @override
+  String get ledgerRemaining => 'Remaining';
+
+  @override
+  String ledgerRoomsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rooms',
+      one: '1 room',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ledgerEmptyTitle => 'No rooms yet';
+
+  @override
+  String get ledgerEmptyBody =>
+      'Add your first rental room to start tracking monthly rent and electricity sub-meter units.';
+
+  @override
+  String get ledgerSelectRoomPrompt =>
+      'Select a room to inspect its bill breakdown and meter history.';
+
+  @override
+  String get statusPaid => 'Paid';
+
+  @override
+  String get statusPartial => 'Partial';
+
+  @override
+  String get statusUnpaid => 'Unpaid';
+
+  @override
+  String roomTitle(String number) {
+    return 'Room $number';
+  }
+
+  @override
+  String roomFloorAndNumber(String floor, String number) {
+    return '$floor · Room $number';
+  }
+
+  @override
+  String get roomAddAction => 'Add room';
+
+  @override
+  String get roomAddTooltip => 'Add room (Ctrl+K)';
+
+  @override
+  String get roomAddDialogTitle => 'Add New Room';
+
+  @override
+  String get roomFloorLabel => 'Floor';
+
+  @override
+  String get roomFloorHint => 'e.g. Second Floor';
+
+  @override
+  String get roomNumberLabel => 'Room number';
+
+  @override
+  String get roomNumberHint => 'e.g. 203';
+
+  @override
+  String get roomTenantLabel => 'Tenant name';
+
+  @override
+  String get roomTenantHint => 'e.g. Ramesh Adhikari';
+
+  @override
+  String get roomBaseRentLabel => 'Monthly rent (Rs.)';
+
+  @override
+  String get roomRatePerUnitLabel => 'Electricity rate (Rs./unit)';
+
+  @override
+  String get roomWaterFeeLabel => 'Water fee (Rs.)';
+
+  @override
+  String get roomWasteFeeLabel => 'Waste fee (Rs.)';
+
+  @override
+  String get roomInitialMeterLabel => 'Starting meter reading (kWh)';
+
+  @override
+  String get roomPreviousDueLabel => 'Previous due (Rs.)';
+
+  @override
+  String roomAddedToast(String number) {
+    return 'Room $number added';
+  }
+
+  @override
+  String get validationRequired => 'Required';
+
+  @override
+  String get validationNonNegativeNumber => 'Enter 0 or more';
+
+  @override
+  String get validationPositiveNumber => 'Enter a positive amount';
+
+  @override
+  String get billBreakdownTitle => 'Bill Breakdown';
+
+  @override
+  String get billBaseRent => 'Base rent';
+
+  @override
+  String billElectricity(String units, String rate) {
+    return 'Electricity ($units units × $rate)';
+  }
+
+  @override
+  String get billWaterFee => 'Water fee';
+
+  @override
+  String get billWasteFee => 'Waste fee';
+
+  @override
+  String get billPreviousDue => 'Previous due';
+
+  @override
+  String get billTotalDue => 'Total due';
+
+  @override
+  String get billPaidAmount => 'Paid';
+
+  @override
+  String get billRemainingBalance => 'Balance carry-forward';
+
+  @override
+  String billUnitsLabel(String units) {
+    return '$units units';
+  }
+
+  @override
+  String billMeterRange(String previous, String current) {
+    return '$previous → $current kWh';
+  }
+
+  @override
+  String get meterHistoryTitle => 'Meter History';
+
+  @override
+  String get meterHistoryEmpty => 'No readings recorded yet.';
+
+  @override
+  String get meterQuickEntryTitle => 'Quick Meter Entry';
+
+  @override
+  String get meterQuickEntryTooltip => 'Quick meter entry';
+
+  @override
+  String get meterSelectRoom => 'Select room';
+
+  @override
+  String get meterPreviousReading => 'Previous reading';
+
+  @override
+  String get meterCurrentReadingLabel => 'New meter reading (kWh)';
+
+  @override
+  String get meterPaymentReceivedLabel => 'Payment received (Rs.)';
+
+  @override
+  String get meterMarkFullPaid => 'Fill full amount';
+
+  @override
+  String get meterSaveAction => 'Save reading & payment';
+
+  @override
+  String meterSavedToast(String number) {
+    return 'Updated Room $number';
+  }
+
+  @override
+  String get meterLivePreviewTitle => 'Live Bill Preview';
+
+  @override
+  String meterErrorLowerThanPrevious(String previous) {
+    return 'New reading cannot be lower than previous reading ($previous kWh).';
+  }
+
+  @override
+  String get meterErrorNegativePayment => 'Payment cannot be negative.';
+
+  @override
+  String get meterOpenForRoom => 'Enter new reading';
+
+  @override
+  String get recordPaymentTitle => 'Record Payment';
+
+  @override
+  String get recordPaymentAction => 'Update payment';
+
+  @override
+  String paymentUpdatedToast(String number) {
+    return 'Payment updated for Room $number';
+  }
+
+  @override
+  String get copyForViberAction => 'Copy for Viber/WhatsApp';
+
+  @override
+  String get copiedForViberToast => 'Bill summary copied for Viber/WhatsApp';
+
+  @override
+  String viberGreeting(String tenant) {
+    return 'Namaste $tenant,';
+  }
+
+  @override
+  String viberHeader(String month) {
+    return 'BhadaBook Rent Bill — $month';
+  }
+
+  @override
+  String viberRoomLine(String floor, String number) {
+    return 'Room: $floor · Room $number';
+  }
+
+  @override
+  String viberMeterLine(
+    String previous,
+    String current,
+    String units,
+    String rate,
+  ) {
+    return 'Sub-meter: $previous → $current ($units units × $rate)';
+  }
+
+  @override
+  String get viberFooter => 'Thank you! — Sent via BhadaBook';
+
+  @override
+  String get toggleThemeTooltip => 'Switch light/dark theme';
+
+  @override
+  String get resetDemoDataTitle => 'Reset demo data';
+
+  @override
+  String get resetDemoDataSubtitle => 'Restore the 4 sample Kathmandu rooms';
+
+  @override
+  String get resetDemoDataConfirm =>
+      'Replace your current rooms and meter entries with the 4 sample Kathmandu rooms?';
+
+  @override
+  String get resetDemoDataToast => 'Demo data restored';
 
   @override
   String get settingsTitle => 'Settings';

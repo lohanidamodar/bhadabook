@@ -35,6 +35,10 @@ void main() {
   ];
   final screens = <String, Future<void> Function(WidgetTester)>{
     'home': (_) async {},
+    'meter': (tester) async {
+      await tester.tap(find.byIcon(Icons.electric_meter_outlined).last);
+      await tester.pumpAndSettle();
+    },
     'settings': openSettings,
     'about': (tester) => openRoute(tester, Routes.about),
     // With an error recorded, so the list and its share and clear actions
@@ -113,7 +117,7 @@ void main() {
   });
 
   group('desktop focus order', () {
-    final navigation = find.byType(NavigationRail);
+    final navigation = find.byType(NavigationDrawer);
     final content = find.byType(SettingsScreen);
 
     testWidgets('Tab walks the navigation before the content', (tester) async {

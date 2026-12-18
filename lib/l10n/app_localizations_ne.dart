@@ -13,10 +13,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get appTitle => 'BhadaBook';
 
   @override
-  String get navLedger => 'Ledger';
+  String get navLedger => 'खाता';
 
   @override
-  String get navMeter => 'Meter';
+  String get navMeter => 'मिटर';
 
   @override
   String get navSettings => 'सेटिङ';
@@ -37,11 +37,279 @@ class AppLocalizationsNe extends AppLocalizations {
   String get actionClose => 'बन्द गर्नुहोस्';
 
   @override
+  String get actionSave => 'सुरक्षित गर्नुहोस्';
+
+  @override
+  String get actionAdd => 'थप्नुहोस्';
+
+  @override
   String get comingSoon => 'यहाँ अहिलेसम्म केही छैन';
 
   @override
   String get comingSoonBody =>
       'यो स्क्रिन नमुना मात्र हो। यसलाई वास्तविक सामग्रीले बदल्नुहोस्।';
+
+  @override
+  String get ledgerSummaryTitle => 'मासिक असुली';
+
+  @override
+  String get ledgerExpected => 'अपेक्षित';
+
+  @override
+  String get ledgerCollected => 'सङ्कलित';
+
+  @override
+  String get ledgerRemaining => 'बाँकी';
+
+  @override
+  String ledgerRoomsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count कोठाहरू',
+      one: '१ कोठा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ledgerEmptyTitle => 'कुनै कोठा छैन';
+
+  @override
+  String get ledgerEmptyBody =>
+      'मासिक भाडा र बिजुली सब-मिटर युनिट हिसाब राख्न पहिलो कोठा थप्नुहोस्।';
+
+  @override
+  String get ledgerSelectRoomPrompt =>
+      'बिल विवरण र मिटर इतिहास हेर्न कोठा छान्नुहोस्।';
+
+  @override
+  String get statusPaid => 'तिरेको';
+
+  @override
+  String get statusPartial => 'आंशिक';
+
+  @override
+  String get statusUnpaid => 'बाँकी';
+
+  @override
+  String roomTitle(String number) {
+    return 'कोठा $number';
+  }
+
+  @override
+  String roomFloorAndNumber(String floor, String number) {
+    return '$floor · कोठा $number';
+  }
+
+  @override
+  String get roomAddAction => 'कोठा थप्नुहोस्';
+
+  @override
+  String get roomAddTooltip => 'कोठा थप्नुहोस् (Ctrl+K)';
+
+  @override
+  String get roomAddDialogTitle => 'नयाँ कोठा थप्नुहोस्';
+
+  @override
+  String get roomFloorLabel => 'तल्ला';
+
+  @override
+  String get roomFloorHint => 'जस्तै: दोस्रो तल्ला';
+
+  @override
+  String get roomNumberLabel => 'कोठा नम्बर';
+
+  @override
+  String get roomNumberHint => 'जस्तै: 203';
+
+  @override
+  String get roomTenantLabel => 'बहालवालाको नाम';
+
+  @override
+  String get roomTenantHint => 'जस्तै: रमेश अधिकारी';
+
+  @override
+  String get roomBaseRentLabel => 'मासिक भाडा (Rs.)';
+
+  @override
+  String get roomRatePerUnitLabel => 'बिजुली दर (Rs./युनिट)';
+
+  @override
+  String get roomWaterFeeLabel => 'पानी शुल्क (Rs.)';
+
+  @override
+  String get roomWasteFeeLabel => 'फोहोर शुल्क (Rs.)';
+
+  @override
+  String get roomInitialMeterLabel => 'सुरुको मिटर रिडिङ (kWh)';
+
+  @override
+  String get roomPreviousDueLabel => 'अघिल्लो बाँकी (Rs.)';
+
+  @override
+  String roomAddedToast(String number) {
+    return 'कोठा $number थपियो';
+  }
+
+  @override
+  String get validationRequired => 'आवश्यक छ';
+
+  @override
+  String get validationNonNegativeNumber => '० वा सोभन्दा बढी लेख्नुहोस्';
+
+  @override
+  String get validationPositiveNumber => 'सकारात्मक रकम लेख्नुहोस्';
+
+  @override
+  String get billBreakdownTitle => 'बिल विवरण';
+
+  @override
+  String get billBaseRent => 'मासिक भाडा';
+
+  @override
+  String billElectricity(String units, String rate) {
+    return 'बिजुली ($units युनिट × $rate)';
+  }
+
+  @override
+  String get billWaterFee => 'पानी शुल्क';
+
+  @override
+  String get billWasteFee => 'फोहोर शुल्क';
+
+  @override
+  String get billPreviousDue => 'अघिल्लो बाँकी';
+
+  @override
+  String get billTotalDue => 'जम्मा तिर्नुपर्ने';
+
+  @override
+  String get billPaidAmount => 'तिरेको रकम';
+
+  @override
+  String get billRemainingBalance => 'अर्को महिनामा सार्ने बाँकी';
+
+  @override
+  String billUnitsLabel(String units) {
+    return '$units युनिट';
+  }
+
+  @override
+  String billMeterRange(String previous, String current) {
+    return '$previous → $current kWh';
+  }
+
+  @override
+  String get meterHistoryTitle => 'मिटर इतिहास';
+
+  @override
+  String get meterHistoryEmpty => 'अहिलेसम्म कुनै रिडिङ अभिलेख छैन।';
+
+  @override
+  String get meterQuickEntryTitle => 'द्रुत मिटर प्रविष्टि';
+
+  @override
+  String get meterQuickEntryTooltip => 'द्रुत मिटर प्रविष्टि';
+
+  @override
+  String get meterSelectRoom => 'कोठा छान्नुहोस्';
+
+  @override
+  String get meterPreviousReading => 'अघिल्लो रिडिङ';
+
+  @override
+  String get meterCurrentReadingLabel => 'नयाँ मिटर रिडिङ (kWh)';
+
+  @override
+  String get meterPaymentReceivedLabel => 'प्राप्त भुक्तानी (Rs.)';
+
+  @override
+  String get meterMarkFullPaid => 'पूरा रकम भर्नुहोस्';
+
+  @override
+  String get meterSaveAction => 'रिडिङ र भुक्तानी सुरक्षित गर्नुहोस्';
+
+  @override
+  String meterSavedToast(String number) {
+    return 'कोठा $number अद्यावधिक भयो';
+  }
+
+  @override
+  String get meterLivePreviewTitle => 'तत्काल बिल पूर्वावलोकन';
+
+  @override
+  String meterErrorLowerThanPrevious(String previous) {
+    return 'नयाँ रिडिङ अघिल्लो रिडिङ ($previous kWh) भन्दा कम हुन सक्दैन।';
+  }
+
+  @override
+  String get meterErrorNegativePayment => 'भुक्तानी ऋणात्मक हुन सक्दैन।';
+
+  @override
+  String get meterOpenForRoom => 'नयाँ रिडिङ राख्नुहोस्';
+
+  @override
+  String get recordPaymentTitle => 'भुक्तानी अभिलेख';
+
+  @override
+  String get recordPaymentAction => 'भुक्तानी अद्यावधिक';
+
+  @override
+  String paymentUpdatedToast(String number) {
+    return 'कोठा $number को भुक्तानी अद्यावधिक भयो';
+  }
+
+  @override
+  String get copyForViberAction => 'Viber/WhatsApp को लागि कपी';
+
+  @override
+  String get copiedForViberToast => 'Viber/WhatsApp को लागि बिल विवरण कपी भयो';
+
+  @override
+  String viberGreeting(String tenant) {
+    return 'नमस्ते $tenant,';
+  }
+
+  @override
+  String viberHeader(String month) {
+    return 'BhadaBook भाडा बिल — $month';
+  }
+
+  @override
+  String viberRoomLine(String floor, String number) {
+    return 'कोठा: $floor · कोठा $number';
+  }
+
+  @override
+  String viberMeterLine(
+    String previous,
+    String current,
+    String units,
+    String rate,
+  ) {
+    return 'सब-मिटर: $previous → $current ($units युनिट × $rate)';
+  }
+
+  @override
+  String get viberFooter => 'धन्यवाद! — BhadaBook बाट पठाइएको';
+
+  @override
+  String get toggleThemeTooltip => 'उज्यालो/अँध्यारो थिम बदल्नुहोस्';
+
+  @override
+  String get resetDemoDataTitle => 'नमुना डाटा रिसेट गर्नुहोस्';
+
+  @override
+  String get resetDemoDataSubtitle =>
+      '४ काठमाडौँ नमुना कोठाहरू पुनर्स्थापना गर्नुहोस्';
+
+  @override
+  String get resetDemoDataConfirm =>
+      'हालका कोठाहरू र मिटर प्रविष्टिहरू हटाएर ४ काठमाडौँ नमुना कोठाहरू पुनर्स्थापना गर्ने?';
+
+  @override
+  String get resetDemoDataToast => 'नमुना डाटा पुनर्स्थापना भयो';
 
   @override
   String get settingsTitle => 'सेटिङ';

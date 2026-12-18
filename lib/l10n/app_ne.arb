@@ -3,8 +3,8 @@
 
   "appTitle": "BhadaBook",
 
-  "navLedger": "Ledger",
-  "navMeter": "Meter",
+  "navLedger": "खाता",
+  "navMeter": "मिटर",
   "navSettings": "सेटिङ",
 
   "actionRetry": "फेरि प्रयास गर्नुहोस्",
@@ -12,9 +12,168 @@
   "actionConfirm": "पुष्टि गर्नुहोस्",
   "actionOk": "ठिक छ",
   "actionClose": "बन्द गर्नुहोस्",
+  "actionSave": "सुरक्षित गर्नुहोस्",
+  "actionAdd": "थप्नुहोस्",
 
   "comingSoon": "यहाँ अहिलेसम्म केही छैन",
   "comingSoonBody": "यो स्क्रिन नमुना मात्र हो। यसलाई वास्तविक सामग्रीले बदल्नुहोस्।",
+
+  "ledgerSummaryTitle": "मासिक असुली",
+  "ledgerExpected": "अपेक्षित",
+  "ledgerCollected": "सङ्कलित",
+  "ledgerRemaining": "बाँकी",
+  "ledgerRoomsCount": "{count, plural, =1{१ कोठा} other{{count} कोठाहरू}}",
+  "@ledgerRoomsCount": {
+    "placeholders": {
+      "count": { "type": "int", "example": "4" }
+    }
+  },
+  "ledgerEmptyTitle": "कुनै कोठा छैन",
+  "ledgerEmptyBody": "मासिक भाडा र बिजुली सब-मिटर युनिट हिसाब राख्न पहिलो कोठा थप्नुहोस्।",
+  "ledgerSelectRoomPrompt": "बिल विवरण र मिटर इतिहास हेर्न कोठा छान्नुहोस्।",
+
+  "statusPaid": "तिरेको",
+  "statusPartial": "आंशिक",
+  "statusUnpaid": "बाँकी",
+
+  "roomTitle": "कोठा {number}",
+  "@roomTitle": {
+    "placeholders": {
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "roomFloorAndNumber": "{floor} · कोठा {number}",
+  "@roomFloorAndNumber": {
+    "placeholders": {
+      "floor": { "type": "String", "example": "भुइँ तल्ला" },
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "roomAddAction": "कोठा थप्नुहोस्",
+  "roomAddTooltip": "कोठा थप्नुहोस् (Ctrl+K)",
+  "roomAddDialogTitle": "नयाँ कोठा थप्नुहोस्",
+  "roomFloorLabel": "तल्ला",
+  "roomFloorHint": "जस्तै: दोस्रो तल्ला",
+  "roomNumberLabel": "कोठा नम्बर",
+  "roomNumberHint": "जस्तै: 203",
+  "roomTenantLabel": "बहालवालाको नाम",
+  "roomTenantHint": "जस्तै: रमेश अधिकारी",
+  "roomBaseRentLabel": "मासिक भाडा (Rs.)",
+  "roomRatePerUnitLabel": "बिजुली दर (Rs./युनिट)",
+  "roomWaterFeeLabel": "पानी शुल्क (Rs.)",
+  "roomWasteFeeLabel": "फोहोर शुल्क (Rs.)",
+  "roomInitialMeterLabel": "सुरुको मिटर रिडिङ (kWh)",
+  "roomPreviousDueLabel": "अघिल्लो बाँकी (Rs.)",
+  "roomAddedToast": "कोठा {number} थपियो",
+  "@roomAddedToast": {
+    "placeholders": {
+      "number": { "type": "String", "example": "203" }
+    }
+  },
+  "validationRequired": "आवश्यक छ",
+  "validationNonNegativeNumber": "० वा सोभन्दा बढी लेख्नुहोस्",
+  "validationPositiveNumber": "सकारात्मक रकम लेख्नुहोस्",
+
+  "billBreakdownTitle": "बिल विवरण",
+  "billBaseRent": "मासिक भाडा",
+  "billElectricity": "बिजुली ({units} युनिट × {rate})",
+  "@billElectricity": {
+    "placeholders": {
+      "units": { "type": "String", "example": "42" },
+      "rate": { "type": "String", "example": "Rs. 15" }
+    }
+  },
+  "billWaterFee": "पानी शुल्क",
+  "billWasteFee": "फोहोर शुल्क",
+  "billPreviousDue": "अघिल्लो बाँकी",
+  "billTotalDue": "जम्मा तिर्नुपर्ने",
+  "billPaidAmount": "तिरेको रकम",
+  "billRemainingBalance": "अर्को महिनामा सार्ने बाँकी",
+  "billUnitsLabel": "{units} युनिट",
+  "@billUnitsLabel": {
+    "placeholders": {
+      "units": { "type": "String", "example": "42" }
+    }
+  },
+  "billMeterRange": "{previous} → {current} kWh",
+  "@billMeterRange": {
+    "placeholders": {
+      "previous": { "type": "String", "example": "1240" },
+      "current": { "type": "String", "example": "1282" }
+    }
+  },
+
+  "meterHistoryTitle": "मिटर इतिहास",
+  "meterHistoryEmpty": "अहिलेसम्म कुनै रिडिङ अभिलेख छैन।",
+  "meterQuickEntryTitle": "द्रुत मिटर प्रविष्टि",
+  "meterQuickEntryTooltip": "द्रुत मिटर प्रविष्टि",
+  "meterSelectRoom": "कोठा छान्नुहोस्",
+  "meterPreviousReading": "अघिल्लो रिडिङ",
+  "meterCurrentReadingLabel": "नयाँ मिटर रिडिङ (kWh)",
+  "meterPaymentReceivedLabel": "प्राप्त भुक्तानी (Rs.)",
+  "meterMarkFullPaid": "पूरा रकम भर्नुहोस्",
+  "meterSaveAction": "रिडिङ र भुक्तानी सुरक्षित गर्नुहोस्",
+  "meterSavedToast": "कोठा {number} अद्यावधिक भयो",
+  "@meterSavedToast": {
+    "placeholders": {
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "meterLivePreviewTitle": "तत्काल बिल पूर्वावलोकन",
+  "meterErrorLowerThanPrevious": "नयाँ रिडिङ अघिल्लो रिडिङ ({previous} kWh) भन्दा कम हुन सक्दैन।",
+  "@meterErrorLowerThanPrevious": {
+    "placeholders": {
+      "previous": { "type": "String", "example": "1240" }
+    }
+  },
+  "meterErrorNegativePayment": "भुक्तानी ऋणात्मक हुन सक्दैन।",
+  "meterOpenForRoom": "नयाँ रिडिङ राख्नुहोस्",
+  "recordPaymentTitle": "भुक्तानी अभिलेख",
+  "recordPaymentAction": "भुक्तानी अद्यावधिक",
+  "paymentUpdatedToast": "कोठा {number} को भुक्तानी अद्यावधिक भयो",
+  "@paymentUpdatedToast": {
+    "placeholders": {
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+
+  "copyForViberAction": "Viber/WhatsApp को लागि कपी",
+  "copiedForViberToast": "Viber/WhatsApp को लागि बिल विवरण कपी भयो",
+  "viberGreeting": "नमस्ते {tenant},",
+  "@viberGreeting": {
+    "placeholders": {
+      "tenant": { "type": "String", "example": "Sita Shrestha" }
+    }
+  },
+  "viberHeader": "BhadaBook भाडा बिल — {month}",
+  "@viberHeader": {
+    "placeholders": {
+      "month": { "type": "String", "example": "Poush 2083" }
+    }
+  },
+  "viberRoomLine": "कोठा: {floor} · कोठा {number}",
+  "@viberRoomLine": {
+    "placeholders": {
+      "floor": { "type": "String", "example": "Ground Floor" },
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "viberMeterLine": "सब-मिटर: {previous} → {current} ({units} युनिट × {rate})",
+  "@viberMeterLine": {
+    "placeholders": {
+      "previous": { "type": "String", "example": "1240" },
+      "current": { "type": "String", "example": "1282" },
+      "units": { "type": "String", "example": "42" },
+      "rate": { "type": "String", "example": "Rs. 15" }
+    }
+  },
+  "viberFooter": "धन्यवाद! — BhadaBook बाट पठाइएको",
+
+  "toggleThemeTooltip": "उज्यालो/अँध्यारो थिम बदल्नुहोस्",
+  "resetDemoDataTitle": "नमुना डाटा रिसेट गर्नुहोस्",
+  "resetDemoDataSubtitle": "४ काठमाडौँ नमुना कोठाहरू पुनर्स्थापना गर्नुहोस्",
+  "resetDemoDataConfirm": "हालका कोठाहरू र मिटर प्रविष्टिहरू हटाएर ४ काठमाडौँ नमुना कोठाहरू पुनर्स्थापना गर्ने?",
+  "resetDemoDataToast": "नमुना डाटा पुनर्स्थापना भयो",
 
   "settingsTitle": "सेटिङ",
   "settingsAppearance": "रूपरङ",

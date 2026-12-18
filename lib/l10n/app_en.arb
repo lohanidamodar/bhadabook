@@ -15,9 +15,168 @@
   "actionConfirm": "Confirm",
   "actionOk": "OK",
   "actionClose": "Close",
+  "actionSave": "Save",
+  "actionAdd": "Add",
 
   "comingSoon": "Nothing here yet",
   "comingSoonBody": "This screen is a placeholder. Replace it with the real thing.",
+
+  "ledgerSummaryTitle": "Monthly Collection",
+  "ledgerExpected": "Expected",
+  "ledgerCollected": "Collected",
+  "ledgerRemaining": "Remaining",
+  "ledgerRoomsCount": "{count, plural, =1{1 room} other{{count} rooms}}",
+  "@ledgerRoomsCount": {
+    "placeholders": {
+      "count": { "type": "int", "example": "4" }
+    }
+  },
+  "ledgerEmptyTitle": "No rooms yet",
+  "ledgerEmptyBody": "Add your first rental room to start tracking monthly rent and electricity sub-meter units.",
+  "ledgerSelectRoomPrompt": "Select a room to inspect its bill breakdown and meter history.",
+
+  "statusPaid": "Paid",
+  "statusPartial": "Partial",
+  "statusUnpaid": "Unpaid",
+
+  "roomTitle": "Room {number}",
+  "@roomTitle": {
+    "placeholders": {
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "roomFloorAndNumber": "{floor} · Room {number}",
+  "@roomFloorAndNumber": {
+    "placeholders": {
+      "floor": { "type": "String", "example": "Ground Floor" },
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "roomAddAction": "Add room",
+  "roomAddTooltip": "Add room (Ctrl+K)",
+  "roomAddDialogTitle": "Add New Room",
+  "roomFloorLabel": "Floor",
+  "roomFloorHint": "e.g. Second Floor",
+  "roomNumberLabel": "Room number",
+  "roomNumberHint": "e.g. 203",
+  "roomTenantLabel": "Tenant name",
+  "roomTenantHint": "e.g. Ramesh Adhikari",
+  "roomBaseRentLabel": "Monthly rent (Rs.)",
+  "roomRatePerUnitLabel": "Electricity rate (Rs./unit)",
+  "roomWaterFeeLabel": "Water fee (Rs.)",
+  "roomWasteFeeLabel": "Waste fee (Rs.)",
+  "roomInitialMeterLabel": "Starting meter reading (kWh)",
+  "roomPreviousDueLabel": "Previous due (Rs.)",
+  "roomAddedToast": "Room {number} added",
+  "@roomAddedToast": {
+    "placeholders": {
+      "number": { "type": "String", "example": "203" }
+    }
+  },
+  "validationRequired": "Required",
+  "validationNonNegativeNumber": "Enter 0 or more",
+  "validationPositiveNumber": "Enter a positive amount",
+
+  "billBreakdownTitle": "Bill Breakdown",
+  "billBaseRent": "Base rent",
+  "billElectricity": "Electricity ({units} units × {rate})",
+  "@billElectricity": {
+    "placeholders": {
+      "units": { "type": "String", "example": "42" },
+      "rate": { "type": "String", "example": "Rs. 15" }
+    }
+  },
+  "billWaterFee": "Water fee",
+  "billWasteFee": "Waste fee",
+  "billPreviousDue": "Previous due",
+  "billTotalDue": "Total due",
+  "billPaidAmount": "Paid",
+  "billRemainingBalance": "Balance carry-forward",
+  "billUnitsLabel": "{units} units",
+  "@billUnitsLabel": {
+    "placeholders": {
+      "units": { "type": "String", "example": "42" }
+    }
+  },
+  "billMeterRange": "{previous} → {current} kWh",
+  "@billMeterRange": {
+    "placeholders": {
+      "previous": { "type": "String", "example": "1240" },
+      "current": { "type": "String", "example": "1282" }
+    }
+  },
+
+  "meterHistoryTitle": "Meter History",
+  "meterHistoryEmpty": "No readings recorded yet.",
+  "meterQuickEntryTitle": "Quick Meter Entry",
+  "meterQuickEntryTooltip": "Quick meter entry",
+  "meterSelectRoom": "Select room",
+  "meterPreviousReading": "Previous reading",
+  "meterCurrentReadingLabel": "New meter reading (kWh)",
+  "meterPaymentReceivedLabel": "Payment received (Rs.)",
+  "meterMarkFullPaid": "Fill full amount",
+  "meterSaveAction": "Save reading & payment",
+  "meterSavedToast": "Updated Room {number}",
+  "@meterSavedToast": {
+    "placeholders": {
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "meterLivePreviewTitle": "Live Bill Preview",
+  "meterErrorLowerThanPrevious": "New reading cannot be lower than previous reading ({previous} kWh).",
+  "@meterErrorLowerThanPrevious": {
+    "placeholders": {
+      "previous": { "type": "String", "example": "1240" }
+    }
+  },
+  "meterErrorNegativePayment": "Payment cannot be negative.",
+  "meterOpenForRoom": "Enter new reading",
+  "recordPaymentTitle": "Record Payment",
+  "recordPaymentAction": "Update payment",
+  "paymentUpdatedToast": "Payment updated for Room {number}",
+  "@paymentUpdatedToast": {
+    "placeholders": {
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+
+  "copyForViberAction": "Copy for Viber/WhatsApp",
+  "copiedForViberToast": "Bill summary copied for Viber/WhatsApp",
+  "viberGreeting": "Namaste {tenant},",
+  "@viberGreeting": {
+    "placeholders": {
+      "tenant": { "type": "String", "example": "Sita Shrestha" }
+    }
+  },
+  "viberHeader": "BhadaBook Rent Bill — {month}",
+  "@viberHeader": {
+    "placeholders": {
+      "month": { "type": "String", "example": "Poush 2083" }
+    }
+  },
+  "viberRoomLine": "Room: {floor} · Room {number}",
+  "@viberRoomLine": {
+    "placeholders": {
+      "floor": { "type": "String", "example": "Ground Floor" },
+      "number": { "type": "String", "example": "101" }
+    }
+  },
+  "viberMeterLine": "Sub-meter: {previous} → {current} ({units} units × {rate})",
+  "@viberMeterLine": {
+    "placeholders": {
+      "previous": { "type": "String", "example": "1240" },
+      "current": { "type": "String", "example": "1282" },
+      "units": { "type": "String", "example": "42" },
+      "rate": { "type": "String", "example": "Rs. 15" }
+    }
+  },
+  "viberFooter": "Thank you! — Sent via BhadaBook",
+
+  "toggleThemeTooltip": "Switch light/dark theme",
+  "resetDemoDataTitle": "Reset demo data",
+  "resetDemoDataSubtitle": "Restore the 4 sample Kathmandu rooms",
+  "resetDemoDataConfirm": "Replace your current rooms and meter entries with the 4 sample Kathmandu rooms?",
+  "resetDemoDataToast": "Demo data restored",
 
   "settingsTitle": "Settings",
   "settingsAppearance": "Appearance",
