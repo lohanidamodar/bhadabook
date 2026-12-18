@@ -1,0 +1,107 @@
+{
+  "@@locale": "ne",
+
+  "appTitle": "BhadaBook",
+
+  "navLedger": "Ledger",
+  "navMeter": "Meter",
+  "navSettings": "सेटिङ",
+
+  "actionRetry": "फेरि प्रयास गर्नुहोस्",
+  "actionCancel": "रद्द गर्नुहोस्",
+  "actionConfirm": "पुष्टि गर्नुहोस्",
+  "actionOk": "ठिक छ",
+  "actionClose": "बन्द गर्नुहोस्",
+
+  "comingSoon": "यहाँ अहिलेसम्म केही छैन",
+  "comingSoonBody": "यो स्क्रिन नमुना मात्र हो। यसलाई वास्तविक सामग्रीले बदल्नुहोस्।",
+
+  "settingsTitle": "सेटिङ",
+  "settingsAppearance": "रूपरङ",
+  "settingsGeneral": "सामान्य",
+  "settingsAbout": "बारेमा",
+
+  "settingsAccent": "मुख्य रङ",
+  "settingsThemeMode": "थिम",
+  "themeSystem": "यन्त्रअनुसार",
+  "themeLight": "उज्यालो",
+  "themeDark": "अँध्यारो",
+
+  "settingsLanguage": "भाषा",
+  "languageSystem": "यन्त्रअनुसार",
+  "languageEnglish": "English",
+  "languageNepali": "नेपाली",
+
+  "settingsTextSize": "अक्षरको आकार",
+  "textSizeSmall": "सानो",
+  "textSizeDefault": "सामान्य",
+  "textSizeLarge": "ठूलो",
+  "textSizeLarger": "अझ ठूलो",
+
+  "accentIndigo": "नीलो",
+  "accentTeal": "हरियो-नीलो",
+  "accentForest": "वन हरियो",
+  "accentAmber": "पहेँलो",
+  "accentCoral": "सुन्तले",
+  "accentRose": "गुलाबी",
+  "accentMauve": "बैजनी",
+  "accentSlate": "खरानी",
+
+  "aboutTitle": "बारेमा",
+  "aboutVersion": "संस्करण {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": { "type": "String", "example": "1.0.0+1" }
+    }
+  },
+
+  "aboutPrivacyPolicy": "गोपनीयता नीति",
+  "aboutPrivacyPolicySubtitle": "हामी के सङ्कलन गर्छौं, र के गर्दैनौं",
+  "aboutLicenses": "खुला स्रोत अनुमतिपत्र",
+  "aboutLicensesSubtitle": "यो एपले प्रयोग गर्ने अन्य प्याकेजहरू",
+
+  "aboutShare": "BhadaBook साझा गर्नुहोस्",
+  "aboutShareSubtitle": "उपयोगी लाग्ने कसैलाई भन्नुहोस्",
+  "aboutShareMessage": "म BhadaBook प्रयोग गर्दै छु — तपाईंलाई पनि मन पर्न सक्छ।",
+
+  "aboutRate": "BhadaBook लाई मूल्याङ्कन गर्नुहोस्",
+  "aboutRateSubtitle": "तपाईंको मूल्याङ्कनले साँच्चै मद्दत गर्छ",
+
+  "aboutMoreApps": "अन्य एपहरू",
+  "aboutMoreAppsSubtitle": "हामीले बनाएका अन्य एपहरू",
+
+  "aboutSupport": "सहयोगका लागि सम्पर्क",
+  "aboutSupportSubtitle": "",
+  "aboutSupportSubject": "BhadaBook सहयोग",
+
+  "errorCouldNotOpen": "{target} खोल्न सकिएन",
+  "@errorCouldNotOpen": {
+    "placeholders": {
+      "target": { "type": "String", "example": "https://example.com" }
+    }
+  },
+  "settingsFeedback": "प्रतिक्रिया पठाउनुहोस्",
+  "settingsFeedbackSubtitle": "के राम्रो छ र के छैन, हामीलाई भन्नुहोस्",
+
+  "settingsDiagnostics": "निदान",
+  "settingsDiagnosticsBody": "{count, plural, =1{१ हालैको त्रुटि} other{{count} हालैका त्रुटिहरू}}",
+  "@settingsDiagnosticsBody": {
+    "placeholders": {
+      "count": { "type": "int", "example": "1" }
+    }
+  },
+  "settingsDiagnosticsNone": "बताउनुपर्ने केही छैन",
+
+  "diagnosticsEmpty": "कुनै त्रुटि अभिलेख छैन",
+  "diagnosticsEmptyBody": "केही बिग्रिएमा त्यसको विवरण यहाँ जम्मा हुन्छ, ताकि तपाईं हामीलाई पठाउन सक्नुहोस्।",
+  "diagnosticsShare": "प्रतिवेदन साझा गर्नुहोस्",
+  "diagnosticsShareSubject": "BhadaBook निदान",
+  "diagnosticsClear": "हटाउनुहोस्",
+  "diagnosticsClearConfirm": "अभिलेख भएका सबै त्रुटि हटाउने?",
+  "diagnosticsSeenTimes": "{count, plural, =1{एक पटक देखियो} other{{count} पटक देखियो}}",
+  "@diagnosticsSeenTimes": {
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  }
+}

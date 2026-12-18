@@ -1,0 +1,110 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "BhadaBook",
+  "@appTitle": {
+    "description": "The app name, shown in the title bar and the About screen"
+  },
+
+  "navLedger": "Ledger",
+  "navMeter": "Meter",
+  "navSettings": "Settings",
+
+  "actionRetry": "Retry",
+  "actionCancel": "Cancel",
+  "actionConfirm": "Confirm",
+  "actionOk": "OK",
+  "actionClose": "Close",
+
+  "comingSoon": "Nothing here yet",
+  "comingSoonBody": "This screen is a placeholder. Replace it with the real thing.",
+
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsGeneral": "General",
+  "settingsAbout": "About",
+
+  "settingsAccent": "Accent colour",
+  "settingsThemeMode": "Theme",
+  "themeSystem": "Match device",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+
+  "settingsLanguage": "Language",
+  "languageSystem": "Match device",
+  "languageEnglish": "English",
+  "languageNepali": "Nepali",
+
+  "settingsTextSize": "Text size",
+  "textSizeSmall": "Small",
+  "textSizeDefault": "Default",
+  "textSizeLarge": "Large",
+  "textSizeLarger": "Larger",
+
+  "accentIndigo": "Indigo",
+  "accentTeal": "Teal",
+  "accentForest": "Forest",
+  "accentAmber": "Amber",
+  "accentCoral": "Coral",
+  "accentRose": "Rose",
+  "accentMauve": "Mauve",
+  "accentSlate": "Slate",
+
+  "aboutTitle": "About",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": { "type": "String", "example": "1.0.0+1" }
+    }
+  },
+
+  "aboutPrivacyPolicy": "Privacy policy",
+  "aboutPrivacyPolicySubtitle": "What we collect, and what we don't",
+  "aboutLicenses": "Open-source licences",
+  "aboutLicensesSubtitle": "Third-party packages this app uses",
+
+  "aboutShare": "Share BhadaBook",
+  "aboutShareSubtitle": "Tell someone who'd find it useful",
+  "aboutShareMessage": "I've been using BhadaBook — you might like it too.",
+
+  "aboutRate": "Rate BhadaBook",
+  "aboutRateSubtitle": "A rating genuinely helps",
+
+  "aboutMoreApps": "More apps",
+  "aboutMoreAppsSubtitle": "Other apps we make",
+
+  "aboutSupport": "Contact support",
+  "aboutSupportSubtitle": "",
+  "aboutSupportSubject": "BhadaBook support",
+
+  "errorCouldNotOpen": "Couldn't open {target}",
+  "@errorCouldNotOpen": {
+    "placeholders": {
+      "target": { "type": "String", "example": "https://example.com" }
+    }
+  },
+  "settingsFeedback": "Send feedback",
+  "settingsFeedbackSubtitle": "Tell us what works and what doesn't",
+
+  "settingsDiagnostics": "Diagnostics",
+  "settingsDiagnosticsBody": "{count, plural, =1{1 recent error} other{{count} recent errors}}",
+  "@settingsDiagnosticsBody": {
+    "placeholders": {
+      "count": { "type": "int", "example": "1" }
+    }
+  },
+  "settingsDiagnosticsNone": "Nothing to report",
+
+  "diagnosticsEmpty": "No errors recorded",
+  "diagnosticsEmptyBody": "When something goes wrong, it is collected here so you can send us the details.",
+  "diagnosticsShare": "Share report",
+  "diagnosticsShareSubject": "BhadaBook diagnostics",
+  "diagnosticsClear": "Clear",
+  "diagnosticsClearConfirm": "Clear all recorded errors?",
+  "diagnosticsSeenTimes": "{count, plural, =1{seen once} other{seen {count} times}}",
+  "@diagnosticsSeenTimes": {
+    "placeholders": {
+      "count": { "type": "int", "example": "3" }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+name: bhadabook
+description: Offline-first Gharbeti & Tenant Sub-Meter Ledger for Nepal
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Material, decoupled from the Flutter SDK. Every file under lib/ imports
+  # this instead of package:flutter/material.dart — the two define
+  # same-named, mutually incompatible types, and
+  # test/no_frozen_material_test.dart enforces the rule.
+  #
+  # This is also why flutter_localizations is not listed. It has NOT been
+  # decoupled — it is still an SDK-only package, and material_ui depends on
+  # it for GlobalWidgetsLocalizations. What moved out of the SDK is the
+  # Material and Cupertino localizations, which now live in material_ui and
+  # cupertino_ui. So the app neither declares nor imports
+  # flutter_localizations, and gets all three delegate sets from
+  # GlobalMaterialLocalizations.delegates.
+  material_ui: ^1.1.0
+
+  # Adaptive Material widgets emit IconData with the CupertinoIcons font
+  # family on iOS. Without this the tree-shaker warns and those glyphs
+  # render as missing-character boxes.
+  cupertino_icons: ^2.0.0
+  flutter_riverpod: ^3.4.2
+
+  # Lets a coding agent drive the running app over the VM service — read the
+  # widget tree, tap, type, scroll, screenshot, hot reload. lib/main.dart
+  # installs MarionetteBinding under kDebugMode only, so a release build
+  # never constructs it.
+  #
+  # A normal dependency rather than a dev one because main.dart names it,
+  # and main.dart is compiled into the release build whether or not the
+  # debug branch can ever run.
+  #
+  # The matching MCP server is declared in .mcp.json; it needs `dart pub
+  # global activate marionette_mcp` once per machine.
+  marionette_flutter: ^0.7.0
+
+  # Use googleFontsTextTheme() from core/theme/, never
+  # GoogleFonts.xTextTheme() — the latter returns a frozen-Material
+  # TextTheme that material_ui ThemeData rejects.
+  google_fonts: ^8.2.1
+  intl: ^0.20.3
+
+  # Backs the persisted user settings (accent, theme, language, text size),
+  # loaded during bootstrap before the first frame.
+  shared_preferences: ^2.5.5
+
+  # Reads the installed version for the About screen, so what is shown can
+  # never drift from what shipped.
+  package_info_plus: ^10.2.1
+  share_plus: ^13.3.0
+  url_launcher: ^6.3.2
+
+  # usePathUrlStrategy(), for hash-free URLs on the web.
+  flutter_web_plugins:
+    sdk: flutter
+  go_router: ^18.1.4
+  sqflite: ^2.4.3
+
+  # Desktop ships no bundled SQLite; this supplies one over FFI. Registered
+  # only on desktop platforms at runtime.
+  sqflite_common_ffi: ^2.4.2+1
+  path: ^1.9.1
+  path_provider: ^2.1.6
+
+  # BS/AD conversion, Nepali numerals and date formatting.
+  nepali_utils: ^3.0.8
+  nepali_date_picker: ^8.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Runs `gen-l10n` as part of `flutter build`/`run`, so the
+  # generated AppLocalizations never lags behind the .arb files.
+  generate: true
+
+  assets:
+    - lib/core/db/migrations/
