@@ -161,9 +161,9 @@ are for platform capabilities only.
 
 | Class | Width | Shape |
 |---|---|---|
-| `compact` | < 600 | one column, bottom navigation |
-| `medium` | 600–1023 | two columns, navigation rail |
-| `expanded` | ≥ 1024 | multi-column, content capped at 1280 |
+| `compact` | `< 600` | Bottom `NavigationBar`, single-column floor/room list, floating `+` button for quick meter entry |
+| `medium` | `600–1023` | `NavigationRail`, two-column room grid |
+| `expanded` | `>= 1024` | Persistent `NavigationDrawer` + master-detail split pane (room matrix on left, live bill breakdown & meter history on right) + `Cmd/Ctrl + K` to add a room |
 
 - `context.isCompact / isMedium / isExpanded / useRail`
 - `context.gridColumns()` for card grids
@@ -426,3 +426,63 @@ ecosystem fills in.
 - `withOpacity` — deprecated; use `withValues(alpha: x)`
 - Raw width checks in feature widgets — use `core/util/responsive.dart`
 - Editing `lib/l10n/app_localizations*.dart` — it is generated
+
+## 13. BhadaBook Domain Specification
+
+BhadaBook is an offline-first **Gharbeti & Tenant Sub-Meter Ledger** for Nepal. All rent, electricity sub-meter, water, waste, and balance carry-forward rules live under `lib/features/ledger/` and are shared with `lib/features/meter/`.
+
+### Adaptive Breakpoints & Navigation Chrome
+
+All layout decisions go through `lib/core/util/responsive.dart` (`context.isCompact`, `context.isMedium`, `context.isExpanded`) backed by `Breakpoints` in `lib/core/theme/tokens.dart`:
+
+- **Mobile (`< 600px`, `FormFactor.compact`):** Bottom `NavigationBar`, modal `NavigationDrawer`, single-column floor/room list, and a floating `+` action button (`FloatingActionButton`) for quick meter entry.
+- **Tablet (`600px – 1023px`, `FormFactor.medium`):** Compact `NavigationRail` (`labelType: all`) and a two-column room grid.
+- **Desktop & Web (`>= 1024px`, `FormFactor.expanded`):** Persistent inline `NavigationDrawer` alongside a master-detail split pane (scrollable room matrix on the left, live bill breakdown & meter history on the right) plus a `Cmd/Ctrl + K` keyboard shortcut (`CallbackShortcuts`) to add a new room/tenant.
+
+### Feature Structure (`lib/features/ledger/`)
+
+```text
+lib/features/ledger/
+  models/
+    room.dart                # Room (floor, number, tenant, baseRent, ratePerUnit, waterFee, wasteFee, previousBalanceDue)
+    meter_reading.dart       # MeterReading (id, roomId, previousReading, currentReading, recordedAt, bsDateLabel)
+    monthly_bill.dart        # MonthlyBill (billingMonthLabel, unitsConsumed, electricityCharge, totalDue, paidAmount, remainingBalance, status)
+  services/
+    billing_calculator.dart  # Pure Dart billing math & Viber/WhatsApp summary formatter (no Flutter imports)
+    ledger_repository.dart   # Persistence contract + sqflite (mobile/desktop) & SharedPreferences (web fallback)
+  providers/
+    ledger_providers.dart    # Riverpod 3 Notifier providers (no codegen), seeded with 4 Kathmandu demo rooms
+  widgets/
+    summary_banner.dart      # Monthly expected vs. collected rent & outstanding balance overview
+    room_card.dart           # Room status card with Paid / Partial / Unpaid badge & Rs. totals
+    room_detail_pane.dart    # Live bill breakdown, payment recorder, meter history & Viber copy action
+    add_room_dialog.dart     # Dialog to add a room/tenant (triggered via button or Cmd/Ctrl + K)
+  ledger_screen.dart         # Adaptive Rooms & Ledger body (single-column / 2-column grid / master-detail)
+```
+
+`lib/features/meter/meter_screen.dart` provides **Quick Meter Entry (Field Mode)** wired to the same Riverpod 3 ledger state: select a room, enter the new sub-meter reading, inspect the live unit delta and total bill immediately, record full or partial payment, and copy the formatted Viber/WhatsApp summary with `context.toast(...)`.
+
+### Domain Math Rules (`billing_calculator.dart`)
+
+`BillingCalculator` is pure Dart (unit-tested in isolation, zero widget imports):
+
+1. **Units consumed:** `unitsConsumed = currentReading - previousReading`. Throw `ArgumentError` (and surface validation in UI) if `currentReading < previousReading` or either reading is negative.
+2. **Electricity charge:** `electricityCharge = unitsConsumed * ratePerUnit` (default `Rs. 15/unit`, configurable per room).
+3. **Total due:**
+   ```text
+   totalDue = baseRent + electricityCharge + waterFee + wasteFee + previousBalanceDue
+   ```
+4. **Partial payments & carry-forward:**
+   - Support any `paidAmount >= 0` (reject negative payments).
+   - `remainingBalance = (totalDue - paidAmount).clamp(0, double.infinity)` — carried forward into next month's `previousBalanceDue`.
+   - `BillPaymentStatus`: `paid` (`remainingBalance == 0` and `totalDue > 0`, or `paidAmount >= totalDue`), `partial` (`paidAmount > 0 && remainingBalance > 0`), `unpaid` (`paidAmount == 0 && totalDue > 0`).
+5. **Nepali Rupee (`Rs.`) formatting:** Format monetary amounts consistently as `Rs. 12,450` (whole rupees) or `Rs. 12,450.50` when fractional, using `BillingCalculator.formatRs(num amount)` and Bikram Sambat billing period labels via `nepali_utils`.
+6. **Viber / WhatsApp summary:** `BillingCalculator.formatViberBillSummary(Room room, MonthlyBill bill, {ViberSummaryLabels? labels})` generates a clean, copy-pasteable breakdown message supporting both English and Nepali labels sourced from `AppLocalizations` (`lib/l10n/`).
+
+### State & Local Persistence
+
+- **State:** Riverpod 3 (`Notifier` / `NotifierProvider`, no codegen). Pre-seeded with 4 realistic Kathmandu sample rooms (`Ground Floor 101`, `First Floor 201`, `First Floor 202`, `Top Floor 301`) with realistic rent, previous meter readings, water/waste fees, and mixed Paid / Partial / Unpaid statuses.
+- **Storage:**
+  - **Mobile & Desktop:** `sqflite` database opened via `appDataDirectory()` with numbered SQL migrations in `lib/core/db/migrations/` (plus `sqflite_common_ffi` on Windows/macOS/Linux).
+  - **Web (Chrome) fallback:** Because `sqflite` does not run on Web, `bootstrap.dart` skips opening SQLite when `kIsWeb` is true and `LedgerRepository` transparently persists serialized JSON into `SharedPreferences` (`localStorage`).
+  - **Demo reset:** Provide a confirmed **"Reset Demo Data"** action (in Settings and/or app bar) that restores the 4 default Kathmandu rooms cleanly.
