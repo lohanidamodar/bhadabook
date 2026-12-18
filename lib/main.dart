@@ -12,6 +12,7 @@ import 'core/bootstrap.dart';
 import 'core/error/error_logger.dart';
 import 'core/settings/settings_controller.dart';
 import 'core/db/database.dart';
+import 'features/ledger/providers/ledger_providers.dart';
 
 void main() {
   // Before anything else, so a failure during startup itself is recorded
@@ -62,6 +63,7 @@ void main() {
             () => SettingsController(initial: bootstrap.settings),
           ),
           databaseProvider.overrideWithValue(bootstrap.database),
+          initialLedgerProvider.overrideWithValue(bootstrap.initialLedger),
         ],
         child: const BhadabookApp(),
       ),

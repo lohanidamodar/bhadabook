@@ -44,7 +44,10 @@ void main() {
             s.secondaryContainer,
           ),
           'primary containers': (s.onPrimaryContainer, s.primaryContainer),
+          'tertiary containers': (s.onTertiaryContainer, s.tertiaryContainer),
+          'primary text on a card': (s.primary, s.surfaceContainerLow),
           'error text': (s.error, s.surface),
+          'error text on a card': (s.error, s.surfaceContainerLow),
           'error containers': (s.onErrorContainer, s.errorContainer),
         };
 

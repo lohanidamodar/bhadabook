@@ -8,6 +8,8 @@ import 'error/error_logger.dart';
 import 'settings/app_settings.dart';
 import 'settings/settings_controller.dart';
 import 'db/database.dart';
+import '../features/ledger/data/seed_data.dart';
+import '../features/ledger/services/ledger_repository.dart';
 
 /// Async work that must finish before the first frame.
 ///
@@ -47,6 +49,7 @@ class BootstrapResult {
     required this.preferences,
     required this.settings,
     required this.database,
+    required this.initialLedger,
     required this.failures,
   });
 
@@ -56,6 +59,7 @@ class BootstrapResult {
   /// theme immediately rather than flashing the defaults and correcting itself.
   final AppSettings settings;
   final AppDatabase? database;
+  final LedgerSnapshot initialLedger;
 
   final List<BootstrapFailure> failures;
 }
@@ -75,6 +79,16 @@ Future<BootstrapResult> runBootstrap() async {
 
   final settings = readSettings(preferences);
   final database = kIsWeb ? null : await AppDatabase.open();
+
+  final LedgerRepository ledgerRepo = database != null
+      ? SqfliteLedgerRepository(database.raw)
+      : PrefsLedgerRepository(preferences);
+  var initialLedger = await ledgerRepo.load();
+  if (initialLedger == null) {
+    final seed = LedgerSeedData.kathmanduDemo();
+    initialLedger = LedgerSnapshot(rooms: seed.rooms, readings: seed.readings);
+    await ledgerRepo.saveAll(seed.rooms, seed.readings);
+  }
 
   final failures = <BootstrapFailure>[];
   for (final step in optionalSteps) {
@@ -98,6 +112,7 @@ Future<BootstrapResult> runBootstrap() async {
     preferences: preferences,
     settings: settings,
     database: database,
+    initialLedger: initialLedger,
     failures: failures,
   );
 }

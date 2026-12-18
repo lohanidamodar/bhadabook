@@ -1,10 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/error/error_logger.dart';
+import '../../../core/settings/settings_controller.dart';
 import '../data/seed_data.dart';
 import '../models/meter_reading.dart';
 import '../models/monthly_bill.dart';
 import '../models/room.dart';
 import '../services/billing_calculator.dart';
+import '../services/ledger_repository.dart';
+
+/// Optional pre-loaded ledger snapshot installed by `main.dart` from bootstrap.
+final initialLedgerProvider = Provider<LedgerSnapshot?>((ref) => null);
 
 /// Immutable snapshot of all rooms, meter readings, and the active room.
 class LedgerState {
@@ -74,14 +82,56 @@ class LedgerSummary {
 }
 
 /// Riverpod 3 notifier owning BhadaBook's rooms and sub-meter readings.
+///
+/// Hydrates from [initialLedgerProvider] (populated by bootstrap from `sqflite`
+/// on mobile/desktop or `SharedPreferences` on web) and persists every change
+/// via [ledgerRepositoryProvider].
 class LedgerNotifier extends Notifier<LedgerState> {
   @override
   LedgerState build() {
+    final preloaded = ref.watch(initialLedgerProvider);
+    if (preloaded != null) {
+      return LedgerState(
+        rooms: preloaded.rooms,
+        readings: preloaded.readings,
+        selectedRoomId: preloaded.rooms.isNotEmpty
+            ? preloaded.rooms.first.id
+            : null,
+      );
+    }
+
+    // Synchronous fallback for widget tests or web restarts where bootstrap
+    // was bypassed and SharedPreferences is already available.
+    final prefs = ref.watch(sharedPreferencesProvider);
+    final stored = PrefsLedgerRepository(prefs).loadSync();
+    if (stored != null) {
+      return LedgerState(
+        rooms: stored.rooms,
+        readings: stored.readings,
+        selectedRoomId: stored.rooms.isNotEmpty ? stored.rooms.first.id : null,
+      );
+    }
+
     final seed = LedgerSeedData.kathmanduDemo();
     return LedgerState(
       rooms: seed.rooms,
       readings: seed.readings,
       selectedRoomId: seed.rooms.isNotEmpty ? seed.rooms.first.id : null,
+    );
+  }
+
+  void _persist(LedgerState next) {
+    final repo = ref.read(ledgerRepositoryProvider);
+    unawaited(
+      repo
+          .saveAll(next.rooms, next.readings)
+          .catchError((Object error, StackTrace stackTrace) {
+            ErrorLogger.instance.record(
+              error,
+              stackTrace,
+              source: 'ledger_persist',
+            );
+          }),
     );
   }
 
@@ -118,10 +168,12 @@ class LedgerNotifier extends Notifier<LedgerState> {
       billingMonthLabel: currentBsMonthLabel(now),
     );
 
-    state = state.copyWith(
+    final next = state.copyWith(
       rooms: [...state.rooms, room],
       selectedRoomId: room.id,
     );
+    state = next;
+    _persist(next);
   }
 
   /// Records a new sub-meter reading and optional payment for [roomId].
@@ -147,7 +199,6 @@ class LedgerNotifier extends Notifier<LedgerState> {
       billingMonthLabel: currentBsMonthLabel(),
     );
 
-    // Validate & compute bill via BillingCalculator.
     final bill = BillingCalculator.calculateBill(
       room: updatedRoom,
       previousReading: previous,
@@ -169,11 +220,13 @@ class LedgerNotifier extends Notifier<LedgerState> {
     final updatedRooms = [...state.rooms];
     updatedRooms[roomIndex] = updatedRoom;
 
-    state = state.copyWith(
+    final next = state.copyWith(
       rooms: updatedRooms,
       readings: [reading, ...state.readings],
       selectedRoomId: roomId,
     );
+    state = next;
+    _persist(next);
     return bill;
   }
 
@@ -192,17 +245,22 @@ class LedgerNotifier extends Notifier<LedgerState> {
 
     final updatedRooms = [...state.rooms];
     updatedRooms[roomIndex] = updatedRoom;
-    state = state.copyWith(rooms: updatedRooms);
+    final next = state.copyWith(rooms: updatedRooms);
+    state = next;
+    _persist(next);
     return bill;
   }
 
+  /// Restores the 4 default Kathmandu demo rooms and persists the reset.
   void resetDemoData() {
     final seed = LedgerSeedData.kathmanduDemo();
-    state = LedgerState(
+    final next = LedgerState(
       rooms: seed.rooms,
       readings: seed.readings,
       selectedRoomId: seed.rooms.isNotEmpty ? seed.rooms.first.id : null,
     );
+    state = next;
+    _persist(next);
   }
 }
 

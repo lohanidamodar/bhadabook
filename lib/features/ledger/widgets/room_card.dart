@@ -39,11 +39,8 @@ class RoomCard extends StatelessWidget {
         : bill.totalDue;
 
     return Semantics(
-      button: true,
       selected: isSelected,
-      label:
-          '${l10n.roomFloorAndNumber(room.floor, room.roomNumber)}, '
-          '${room.tenantName}, ${BillingCalculator.formatRs(dueAmount)}',
+      container: true,
       child: Card(
         elevation: 0,
         margin: EdgeInsets.zero,

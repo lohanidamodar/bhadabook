@@ -6,8 +6,10 @@ import '../../core/error/error_record.dart';
 import '../../core/hooks/user_feedback.dart';
 import '../../core/router/navigation.dart';
 import '../../core/router/routes.dart';
+import '../../core/ui/feedback.dart';
 import '../../core/util/launcher.dart';
 import '../../l10n/app_localizations.dart';
+import '../ledger/providers/ledger_providers.dart';
 import 'widgets/accent_tile.dart';
 import 'widgets/language_tile.dart';
 import 'widgets/text_scale_tile.dart';
@@ -36,7 +38,29 @@ List<SettingsSection> settingsSections(BuildContext context, WidgetRef ref) {
       title: l10n.settingsAppearance,
       tiles: const [AccentTile(), ThemeModeTile(), TextScaleTile()],
     ),
-    SettingsSection(title: l10n.settingsGeneral, tiles: const [LanguageTile()]),
+    SettingsSection(
+      title: l10n.settingsGeneral,
+      tiles: [
+        const LanguageTile(),
+        ListTile(
+          leading: const Icon(Icons.restore_outlined),
+          title: Text(l10n.resetDemoDataTitle),
+          subtitle: Text(l10n.resetDemoDataSubtitle),
+          onTap: () async {
+            final confirmed = await context.confirm(
+              title: l10n.resetDemoDataTitle,
+              message: l10n.resetDemoDataConfirm,
+              confirmLabel: l10n.actionConfirm,
+              cancelLabel: l10n.actionCancel,
+              isDestructive: true,
+            );
+            if (!confirmed || !context.mounted) return;
+            ref.read(ledgerNotifierProvider.notifier).resetDemoData();
+            context.toast(l10n.resetDemoDataToast);
+          },
+        ),
+      ],
+    ),
     SettingsSection(
       title: l10n.settingsAbout,
       tiles: [
